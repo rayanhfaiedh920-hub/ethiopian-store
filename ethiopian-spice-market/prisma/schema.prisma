@@ -1,0 +1,31 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id              String    @id @default(cuid())
+  name            String
+  description     String
+  price           Float
+  imageUrl        String
+  category        String
+  stockQuantity   Int
+  unitType        String    // "Standard" or "Weight"
+  isPerishable    Boolean   @default(false)
+  discountPrice   Float?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
